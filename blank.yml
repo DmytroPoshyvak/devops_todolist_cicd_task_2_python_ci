@@ -13,7 +13,7 @@ permissions:
 
 env:
   # Override with a repository variable: Settings -> Secrets and variables -> Actions -> Variables
-  PYTHON_VERSION: ${{ vars.PYTHON_VERSION || '3.12' }}
+  PYTHON_VERSION: ${{ vars.PYTHON_VERSION || '3.11' }}
 
 jobs:
   python-ci:
@@ -23,10 +23,10 @@ jobs:
         working-directory: src
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
@@ -55,7 +55,7 @@ jobs:
         run: flake8 . --select=C901 --max-complexity=10 --count --statistics
 
       - name: Upload Python code
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: python-code
           path: "src/**/*.py"
